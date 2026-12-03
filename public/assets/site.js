@@ -110,19 +110,42 @@ if (search) {
 
 const enquiry = document.querySelector('#enquiry');
 if (enquiry) {
-  const name = enquiry.elements.namedItem('name');
-  const message = enquiry.elements.namedItem('message');
-  const service = enquiry.elements.namedItem('service');
-  const requested = new URLSearchParams(location.search).get('service');
-  if ([...service.options].some(option=>option.value===requested)) service.value = requested;
-  for (const field of [name,message]) field.addEventListener('input',()=>field.setCustomValidity(''));
+  const {name,message,service,partner} = Object.fromEntries(
+    ['name','message','service','partner'].map(key=>[key,enquiry.elements.namedItem(key)])
+  );
+  const params = new URLSearchParams(location.search);
+  const output = document.querySelector('#enquiry-output');
+  const draft = document.querySelector('#enquiry-draft');
+  const status = document.querySelector('#enquiry-status');
+  for (const [field,value] of [[service,params.get('service') ?? params.get('topic')],[partner,params.get('partner')]]) {
+    if ([...field.options].some(option=>option.value===value)) field.value = value;
+  }
+  enquiry.addEventListener('input',event=>{
+    if (event.target===name || event.target===message) event.target.setCustomValidity('');
+    if (event.target!==draft) {
+      output.hidden = true;
+      status.textContent = 'Your draft stays in this browser.';
+    }
+  });
   enquiry.addEventListener('submit',event=>{
     event.preventDefault();
     for (const field of [name,message]) field.setCustomValidity(field.value.trim()?'':'Please enter a value.');
     if (!enquiry.reportValidity()) return;
-    const subject = service.selectedOptions[0].textContent;
-    const body = `${message.value.trim()}\n\n${name.value.trim()}`;
-    location.href = `mailto:${enquiry.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    document.querySelector('#enquiry-status').textContent = 'Review and send the draft in your email app. If it did not open, use the email address above.';
+    const lines = ['BBSS & Co. enquiry', 'Area of support: '+service.selectedOptions[0].textContent];
+    if (partner.value) lines.push('Partner: '+partner.selectedOptions[0].textContent);
+    lines.push('',message.value.trim(),'','From: '+name.value.trim());
+    draft.value = lines.join('\n');
+    output.hidden = false;
+    status.textContent = 'Your draft is ready to copy.';
+  });
+  document.querySelector('#copy-enquiry').addEventListener('click',async ()=>{
+    try {
+      await navigator.clipboard.writeText(draft.value);
+      status.textContent = 'Enquiry copied.';
+    } catch {
+      draft.focus();
+      draft.select();
+      status.textContent = 'The draft is selected. Use your browser’s copy command.';
+    }
   });
 }

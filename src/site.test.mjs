@@ -51,3 +51,40 @@ test('Build config controls canonical URLs, robots and sitemap',async ()=>{
   assert.ok(!home.includes('rel="canonical"'));
  }
 });
+
+test('Firm details, partner portraits, service scopes and office directions are published',async ()=>{
+ const {firm, partners, services, offices} = await import('./data/firmData.mjs');
+ const {escapeHtml} = await import('./ui.mjs');
+ const load = path => readFile('dist'+path+'index.html','utf8');
+ const home = await load('/');
+ const contact = await load('/contact/');
+ assert.equal(firm.registration,'027997C');
+ assert.equal(firm.years,8);
+ assert.deepEqual(partners.map(({name,years})=>[name,years]),[
+  ['CA Saket Kumar',18],['CA Satyam Agarwal',12],['CA Piyush Bansal',10],['CA Basudha Chhawcharria',15],
+ ]);
+ for (const {id,name,years,portrait,expertise} of partners) {
+  const profile = await load(`/partners/${id}/`);
+  assert.ok(profile.includes(`<h1>${name}</h1>`));
+  assert.ok(profile.includes(`${years} years of experience`));
+  assert.ok(profile.includes(`src="${portrait}"`));
+  assert.ok(profile.includes(`href="/contact/?partner=${id}"`));
+  for (const area of expertise) assert.ok(profile.includes(escapeHtml(area)));
+ }
+ assert.equal(services.length,9);
+ for (const {id,title,scope,additional,qualification} of services) {
+  const page = await load(`/services/${id}/`);
+  assert.ok(page.includes(`<h1>${title}</h1>`));
+  for (const item of [...scope,...(additional?.scope??[])]) assert.ok(page.includes(escapeHtml(item)));
+  if (qualification) assert.ok(page.includes(qualification));
+  assert.ok(page.includes(`href="/contact/?service=${id}"`));
+ }
+ assert.equal(offices.length,4);
+ for (const {id,address} of offices) {
+  assert.ok(home.includes(address));
+  assert.ok(contact.includes(address));
+  assert.ok(contact.includes(`id="${id}"`));
+  assert.ok(contact.includes(encodeURIComponent(address)));
+ }
+ assert.ok(!contact.includes('mailto:') && !contact.includes('tel:'));
+});

@@ -1,15 +1,3 @@
-export const email = 'enquiry@bbss.co.in';
-export const telephone = '+91 70618 55281';
-export const services = [
-  ['audit-assurance', 'Audit & Assurance', 'chart', 'Statutory, internal and special purpose audits.', ['Financial statements and supporting schedules', 'Internal controls and documented processes', 'Findings and reporting requirements']],
-  ['taxation', 'Taxation', 'coins', 'Income tax compliance, planning and advisory.', ['Income tax return preparation', 'Tax planning and record review', 'Withholding tax and notice support']],
-  ['gst-indirect-tax', 'GST & Indirect Tax', 'layers', 'Registration, compliance, return filing and advisory.', ['GST registration and amendments', 'Return preparation and reconciliation', 'Transaction classification and documentation']],
-  ['accounting-compliance', 'Accounting & Compliance', 'laptop', 'Outsourced accounting, MIS and statutory compliances.', ['Bookkeeping and ledger maintenance', 'Periodic reporting and reconciliations', 'Compliance calendars and records']],
-  ['business-advisory', 'Business Advisory', 'case', 'Financial, regulatory and structural advisory.', ['Business structure and financial planning', 'Cash-flow review and management reporting', 'Preparation for financial due diligence']],
-  ['company-regulatory', 'Company & Regulatory', 'building', 'Incorporation, ROC compliances and corporate governance.', ['Entity incorporation and registration', 'ROC filing support', 'Statutory records and governance processes']],
-];
-export const offices = ['Ranchi', 'Kolkata', 'New Delhi', 'Bengaluru'];
-export const partners = ['B. K. Singh', 'P. K. Sahay', 'S. R. Sinha', 'A. K. Sharma'];
 export const articles = [
   ['gst-reconciliation', 'GST', 'Preparing for GST reconciliation', 'Identify differences between your sales records and GST records before you file.', ['Export your sales register for the period and match invoice numbers, dates and taxable values against the relevant GST records.', 'Review credit notes and amendments separately. Keep a record of differences and the steps you took to resolve them.', 'Save the reconciled register with the source exports and the final filing acknowledgement.']],
   ['income-tax-records', 'Taxation', 'Organising records for income tax', 'Build a reliable record of your income, taxes paid and supporting documents.', ['Collect statements for each source of income, including salary, bank interest and business income where applicable.', 'Compare your records with Form 26AS and the Annual Information Statement. Investigate unfamiliar entries and retain your supporting documents.', 'Organise records by financial year and keep copies of the return and acknowledgement.']],

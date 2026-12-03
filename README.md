@@ -22,7 +22,11 @@ SITE_URL=https://example.com npm run build
 
 Upload `dist/` to a static host that serves directory indexes and supports HTTPS. Configure the host to use `404.html` for missing pages. Cache HTML with revalidation. Cache CSS, JavaScript, and WebP assets with a short lifetime plus ETags because their filenames are stable. Without `SITE_URL`, the build omits canonical links and asks crawlers to stay out.
 
-The contact form opens a local email draft. It does not require an app server. The firm details and counts shown on the site come from the user-supplied screenshot and await confirmation from the firm. Replace neutral partner images with approved portraits, add verified biographies and qualifications, and add office street addresses and directions once supplied. Confirm the privacy and terms text against the actual hosting and firm policies.
+## Firm content
+
+`src/data/firmData.mjs` contains the identity, partner profiles, service scopes and office addresses from **BBSS_Co_Firm_Profile_Updated (1).pdf**. The partner portraits under `public/assets/partners/` were extracted from that PDF and converted to WebP. Years in practice and experience are the figures reported in the profile. The profile lists `bbsss.co.in`. Confirm that the domain resolves and points to the intended host before enabling indexing.
+
+The profile provides office addresses and a website but gives no email or telephone. The contact form prepares a copyable draft in the browser. The office cards link to directions with the profile addresses. Review privacy and terms against the actual hosting and firm policies before publishing.
 
 ## Browser acceptance checks
 
@@ -30,5 +34,5 @@ The contact form opens a local email draft. It does not require an app server. T
 2. Keyboard-tab through the header and use Enter and Escape to test dropdowns. Repeat the navigation using the mobile Menu button. Follow a service card, partner card, office action and article link.
 3. In GST Calculator, enter 1000 at 18% exclusive and check ₹1,000.00, ₹180.00 and ₹1,180.00. Enter 1180 at 18% inclusive and expect the same breakdown. Verify that invalid input is rejected.
 4. On Document Checklist, select a few items, change categories and return to confirm progress is retained within the page. Use **Print or Save PDF** and check the active list in print preview. Reload and confirm progress clears.
-5. Test category filtering and search, including a query with no results. Open an official portal, test the contact form's required fields and check that a valid enquiry opens a populated email draft.
+5. Test category filtering and search, including a query with no results. Open an official portal, test the contact form's required fields and check that a valid enquiry generates a copyable draft. Verify service and partner prefills from their detail pages.
 6. Inspect the browser console and Network panel. Test reduced motion in DevTools and run Lighthouse on the homepage and a tool route.

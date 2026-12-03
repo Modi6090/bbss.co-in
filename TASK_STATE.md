@@ -47,3 +47,13 @@ Implemented the latest written brief using the earlier mockup's architectural im
 Updated the page and shared templates, CSS, JavaScript, preview server diagnostics, icons, vendored assets, and README. Verified both default and configured-origin builds with `npm test`. Package registry access failed and an offline npm install could not resolve metadata, so locally available distributable assets were used. The sandbox denied the loopback bind and denied elevated execution. Headless Chromium and Firefox both exited before rendering.
 
 Next step: run `npm run dev` from the project directory in a regular Linux terminal. Open http://127.0.0.1:4173 and run the five-width browser checklist in README.md after obtaining the newer mockup and approved partner photographs.
+
+## Official firm profile integration
+
+Read all eight pages of `/home/shubham/Downloads/BBSS_Co_Firm_Profile_Updated (1).pdf` with `pdfinfo` and `pdftotext -layout`. Used `pdfimages`, `pdftoppm` and Pillow to verify portrait placement and produce four WebP portraits. Centralised the PDF-backed identity, partners, nine service scopes, and four office addresses in `src/data/firmData.mjs`. Added four partner routes and three service routes, keeping the six existing service URLs. Placed the profile's FEMA and cross-border scope under Corporate Law.
+
+Updated the homepage, About, Industries, Contact, Careers, navigation, footer, organisation metadata and privacy copy. Added address-based map links and an enquiry draft that can be copied in the browser. The official PDF lists bbsss.co.in but gives no verified phone or email. The domain could not be reached from the browsing tool. The older screenshot's phone and email were omitted. The profile has no standalone logo, so the existing wordmark was retained.
+
+Verified generated content and internal links, partner pages and images, service scopes, address links, GST calculations, and default and configured-origin metadata. Local dev startup returned EPERM and Chrome exited on a prohibited socket operation. Browser interactions, full-page screenshots and device checks remain pending.
+
+Next step: start `npm run dev` in a regular terminal and follow the [browser acceptance checks](README.md). Confirm an email or phone with the firm before enabling direct enquiries.
