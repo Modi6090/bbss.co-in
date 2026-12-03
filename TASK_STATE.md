@@ -1,0 +1,49 @@
+# BBSS & Co. website checkpoint
+
+## Current objective
+
+Build and verify the reference-driven BBSS & Co. website.
+
+## Work completed
+
+Reviewed the supplied screenshot and implemented a dependency-free Node static build with shared layout, design tokens, responsive navigation, and 24 content routes. Implemented GST calculations in integer paise, a browser-only printable checklist, article search, official portal links, and an email draft contact flow. Cropped two architectural photos as WebP assets. The only company source available was the supplied reference, so partner images use neutral silhouettes and unsupported biography and address fields were omitted.
+
+## Files changed
+
+- `design-reference/bbss-homepage.png`, `public/assets/`, `src/`
+- `package.json`, `.gitignore`, `README.md`, `TASK_STATE.md`
+
+## Commands executed
+
+- Workspace and memory inventory, `git status --short --branch`, reference copy and Pillow image crops.
+- `npm run build`, `npm run dev`, headless Chrome launch, `npm test`, `SITE_URL=https://example.test npm test`.
+- `node --test --test-reporter=tap --test-isolation=none src/site.test.mjs`.
+
+## Errors encountered
+
+- Workspace has no usable Git repository or prior application source. The apparent domain could not be reached by the browsing tool.
+- Local preview bind failed with EPERM. Chrome exited on a restricted setsockopt call. The external AI-Memory directory is outside the writable roots.
+
+## Tests and verification results
+
+Three Node checks passed. They exercise currency arithmetic, internal links and anchors, page titles and descriptions, and SEO configuration both with and without a configured origin. Browser screenshots, rendered comparisons, interactive QA and Lighthouse remain pending.
+
+## Pending work
+
+Run browser acceptance checks. Verify the canonical domain, contact information, partner details, office addresses and terms with the firm before publishing. Review original application behavior if source becomes available.
+
+## Exact next step
+
+Run `npm run dev` in a Linux terminal outside the restricted agent sandbox, open http://127.0.0.1:4173, and start with the desktop and mobile screenshot checks in README.md.
+
+## Footer refinement
+
+Refined the shared footer to match the reference's five-column layout. Added contact icons, clearer spacing and a separated legal row. On narrow screens the brand spans the footer and the link columns form a two-column grid. Short pages keep the footer at the bottom of the viewport. Updated `src/ui.mjs` and `public/assets/site.css`. `npm test` and the template syntax check passed. Rendered footer QA remains pending.
+
+## Corporate design refresh
+
+Implemented the latest written brief using the earlier mockup's architectural image. The newer full-page image was unavailable in the workspace. Added a full-bleed dark-overlay hero, floating responsive statistics, champagne details, and a dark navy shared footer. Preserved all 24 static routes and existing tool behavior. Added licensed Lucide paths, self-hosted Inter, and Framer Motion DOM Mini while retaining the install-free build.
+
+Updated the page and shared templates, CSS, JavaScript, preview server diagnostics, icons, vendored assets, and README. Verified both default and configured-origin builds with `npm test`. Package registry access failed and an offline npm install could not resolve metadata, so locally available distributable assets were used. The sandbox denied the loopback bind and denied elevated execution. Headless Chromium and Firefox both exited before rendering.
+
+Next step: run `npm run dev` from the project directory in a regular Linux terminal. Open http://127.0.0.1:4173 and run the five-width browser checklist in README.md after obtaining the newer mockup and approved partner photographs.
