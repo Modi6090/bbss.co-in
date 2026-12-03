@@ -57,3 +57,7 @@ Updated the homepage, About, Industries, Contact, Careers, navigation, footer, o
 Verified generated content and internal links, partner pages and images, service scopes, address links, GST calculations, and default and configured-origin metadata. Local dev startup returned EPERM and Chrome exited on a prohibited socket operation. Browser interactions, full-page screenshots and device checks remain pending.
 
 Next step: start `npm run dev` in a regular terminal and follow the [browser acceptance checks](README.md). Confirm an email or phone with the firm before enabling direct enquiries.
+
+## Homepage partner photographs
+
+Inspected all four original WebP portraits. Created four separate 436 × 480 studio copies with colour masks, warm ivory backgrounds and adjusted framing. Reused the original subject pixels to preserve face, skin and clothing. Scoped image references, aspect ratio, border and reduced-motion-aware hover styling to the homepage partner cards. The partner directory and individual profiles still reference their originals. The first FFmpeg attempt from Node hit EPERM on process creation, so FFmpeg decoding and encoding were run directly with temporary RGB files. Visually inspected the resulting image files, ran `npm test` successfully and verified the four homepage image references and the four original directory references. Chromium was blocked by the sandbox. Next step is desktop and mobile visual review from a regular local browser.

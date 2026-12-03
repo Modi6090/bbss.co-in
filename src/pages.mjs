@@ -13,8 +13,8 @@ const tools = [
  ['/knowledge/','Knowledge Centre','book','Guides, articles and practical resources.'],
  ['/resources/official-portals/','Official Portals','external','Quick links to key government websites.'],
 ];
-const portrait = ({name,portrait:src}) => `<div class="portrait">${src?`<img src="${src}" alt="${name}" width="436" height="564" loading="lazy" decoding="async">`:icon('user')}</div>`;
-const leadership = grid(partners.map(partner=>`<a class="partner" href="/partners/${partner.id}/">${portrait(partner)}<div class="partner-label"><div><strong>${partner.name}</strong><span>${partner.years} years of experience</span></div><span aria-hidden="true">→</span></div></a>`).join(''),'four');
+const portrait = ({name,portrait:src}, studio=false) => `<div class="portrait">${src?`<img src="${studio?src.replace(/\.webp$/,'-studio.webp'):src}" alt="${name}" width="436" height="${studio?480:564}" loading="lazy" decoding="async">`:icon('user')}</div>`;
+const leadership = (studio=false) => grid(partners.map(partner=>`<a class="partner" href="/partners/${partner.id}/">${portrait(partner,studio)}<div class="partner-label"><div><strong>${partner.name}</strong><span>${partner.years} years of experience</span></div><span aria-hidden="true">→</span></div></a>`).join(''),'four');
 const officeGrid = (detail=false) => grid(offices.map(({id,city,role,address})=>{
  const directions = 'https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(address);
  return `<article class="office"${detail?` id="${id}"`:''}>${icon('pin')}<h3>${city}</h3><p>${role}</p><address>${address}</address>${action(directions,'Get directions', 'text-link')}</article>`;
@@ -41,7 +41,7 @@ const home = `<section class="hero"><img src="/assets/architecture.webp" alt="Mo
 ${section(about(true),'about-section')}
 ${section(`<h2>Our Expertise</h2>${grid(expertise.map(([name,description,id])=>card('/services/'+id+'/',name,'check',description)).join(''))}`)}
 ${section(`<div class="inline-heading"><h2>Professional Services</h2>${action('/services/','View All Services')}</div>${serviceGrid(services)}`,'service-section')}
-${section(`<div class="inline-heading"><h2>Meet Our Partners</h2>${action('/partners/','Meet Our Leadership')}</div>${leadership}`)}
+${section(`<div class="inline-heading"><h2>Meet Our Partners</h2>${action('/partners/','Meet Our Leadership')}</div>${leadership(true)}`,'home-partners')}
 ${section(`<div class="inline-heading"><h2>Industries and Business Support</h2>${action('/industries/','Explore Business Support')}</div>${industryGrid}`)}
 ${section(`<h2>Our Office Locations</h2>${officeGrid()}`)}
 <section class="resource-strip"><div class="wrap resource-grid"><div><h2>Tools &amp; Resources</h2><p>Calculators, checklists and official compliance portals.</p></div>${tools.map(([url,name,symbol,description])=>`<a href="${url}">${icon(symbol)}<strong>${name}</strong><span>${description}</span></a>`).join('')}</div></section>
@@ -55,7 +55,7 @@ function page(path,title,description,body,label='BBSS &amp; Co.') {
 page('/','Home','BBSS &amp; Co. Chartered Accountants. Audit, tax, corporate law and finance advisory across four offices in India.',home);
 page('/about/','About Us','Meet BBSS &amp; Co., a chartered accountancy partnership advising promoters, boards and management teams.',
  section(about(false),'about-section')+copy(`<h2>Our practice</h2><p>The firm has ${firm.years} years in practice and serves clients from Ranchi, Kolkata, New Delhi and Bengaluru.</p><div class="actions">${link('/partners/','Our Partners','button secondary')}${link('/contact/#offices','Our Offices','button secondary')}</div>`)+banner());
-page('/partners/','Our Partners','Meet the four partners at BBSS &amp; Co. and explore their qualifications, experience and areas of practice.',section(leadership)+banner(),'Leadership');
+page('/partners/','Our Partners','Meet the four partners at BBSS &amp; Co. and explore their qualifications, experience and areas of practice.',section(leadership())+banner(),'Leadership');
 for (const partner of partners) {
  const {id,name,designation,years,bio,expertise,responsibilities} = partner;
  const related = services.filter(service=>partner.services.includes(service.id));
