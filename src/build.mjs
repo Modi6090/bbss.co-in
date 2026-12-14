@@ -1,8 +1,10 @@
-import {cp, mkdir, writeFile} from 'node:fs/promises';
+import {cp, mkdir, rm, writeFile} from 'node:fs/promises';
 import {pages} from './pages.mjs';
 import {layout, site} from './ui.mjs';
 
 await mkdir('dist/assets',{recursive:true});
+// Remove old partner image URLs from incremental builds as well as fresh builds.
+await rm('dist/assets/partners',{recursive:true,force:true});
 await cp('public','dist',{recursive:true});
 for (const [path,{title,description,body}] of pages) {
  const directory = 'dist'+path;

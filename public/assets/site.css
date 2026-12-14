@@ -102,12 +102,9 @@ a:hover .arrow { transform:translateX(3px); }
 .highlights .icon,.office .icon { width:1.25rem; height:1.25rem; }
 .inline-heading { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:.8rem; }
 .inline-heading .eyebrow { margin:0; }
-.partner { border:1px solid var(--border); border-radius:3px; overflow:hidden; transition:transform .2s; }
+.partner { display:flex; justify-content:space-between; align-items:center; gap:.5rem; min-width:0; padding:1rem; line-height:1.3; border:1px solid var(--border); border-radius:3px; transition:transform .2s; }
 .partner:hover { transform:translateY(-3px); }
-.portrait { display:grid; place-items:center; background:#eeebe5; color:#786348; min-height:clamp(90px,9.5vw,150px); }
-.portrait .icon { width:3.1rem; height:3.1rem; stroke-width:1; }
-.partner-label { display:flex; justify-content:space-between; align-items:center; padding:.55rem .8rem; line-height:1.3; }
-.partner-label div span { display:block; color:var(--slate); }
+.partner-experience { display:block; margin-top:.25rem; color:var(--slate); }
 .presence { display:grid; grid-template-columns:1fr 2.7fr; align-items:center; gap:1.25rem; }
 .presence h2 { font-size:clamp(1.35rem,2vw,1.9rem); }
 .grid.offices { gap:0; background:var(--ivory); border:1px solid var(--border); padding:.8rem 0; }
@@ -151,7 +148,6 @@ a:hover .arrow { transform:translateX(3px); }
 .prose h2 { margin-top:1.5rem; }
 .detail-card { border:1px solid var(--border); padding:1.1rem; }
 .detail-card h2 { font-size:1.35rem; }
-.detail-card .portrait { margin:-1.1rem -1.1rem 1rem; }
 .detail-card p { color:var(--slate); }
 .section > h2 { margin-bottom:1rem; }
 .contact-grid { display:grid; grid-template-columns:.9fr 1.1fr; gap:2rem; }
@@ -231,13 +227,6 @@ progress { width:100%; accent-color:var(--navy); }
 
 .firm-registration { color:var(--gold-ink); font-size:.9rem; font-weight:650; }
 .about-grid .button { margin-top:.55rem; }
-.partner { display:flex; flex-direction:column; min-width:0; }
-.partner .portrait { min-height:0; aspect-ratio:4/3; overflow:hidden; }
-.portrait img { width:100%; height:100%; object-fit:cover; object-position:center 27%; }
-.partner-label { flex:1; gap:.5rem; }
-.profile-layout { display:grid; grid-template-columns:minmax(0,18rem) minmax(0,46rem); gap:clamp(1.25rem,5vw,4rem); align-items:start; }
-.profile-layout .portrait { min-height:0; aspect-ratio:436/564; }
-.profile-layout .prose h2:first-child { margin-top:0; }
 .responsibilities dt { font-weight:700; }
 .responsibilities dd { margin:0 0 1rem; }
 .grid.offices { align-items:stretch; }
@@ -255,17 +244,23 @@ progress { width:100%; accent-color:var(--navy); }
   .office:nth-child(3) { border-left:0; }
   .office:nth-child(n+3) { border-top:1px solid var(--border); padding-top:.8rem; }
 }
-@media (max-width:620px) {
-  .profile-layout { grid-template-columns:1fr; }
-  .profile-layout .portrait { max-width:17rem; }
-  .partner-label { align-items:flex-start; }
-}
-
-.home-partners .partner { border-color:#e4e1da; border-radius:5px 5px 3px 3px; }
-.home-partners .partner .portrait { aspect-ratio:436/480; background:#f2f0ea; }
-.home-partners .portrait img { object-position:center; transition:transform .35s ease; }
-.home-partners .partner-label { padding:.7rem .85rem; }
-.home-partners .partner-label div span { font-size:.875rem; margin-top:.2rem; }
-@media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  .home-partners .partner:hover img { transform:scale(1.035); }
-}
+.regulatory-controls { margin-block:1rem; }
+.regulatory-filters { display:flex; flex-wrap:wrap; gap:.5rem; }
+.regulatory-filters button { min-height:44px; padding:.45rem .8rem; color:var(--navy); background:var(--white); border:1px solid var(--border); border-radius:3px; font-weight:650; }
+.regulatory-filters button[aria-pressed="true"] { color:var(--white); background:var(--navy); border-color:var(--navy); }
+.regulatory-search { display:block; max-width:28rem; margin-top:1rem; font-weight:650; }
+.regulatory-grid { align-items:stretch; }
+.regulatory-card { display:flex; flex-direction:column; gap:.55rem; overflow-wrap:anywhere; }
+.regulatory-card h2,.regulatory-card h3 { font-size:1.1rem; line-height:1.25; letter-spacing:-.015em; }
+.regulatory-card .text-link { align-self:flex-start; margin-top:auto; }
+.regulatory-meta,.regulatory-sources small { color:var(--slate); font-size:.87rem; }
+.regulatory-details { margin:.2rem 0; font-size:.9rem; }
+.regulatory-details dt { font-weight:650; }
+.regulatory-details dd { margin:0 0 .4rem; }
+.regulatory-deadlines { margin-top:1.25rem; padding:1rem 1.15rem; background:var(--ivory); border:1px solid var(--border); }
+.regulatory-deadlines h2 { font-size:1.35rem; }
+.regulatory-deadlines ul,.regulatory-sources ul { padding-left:1.2rem; }
+.regulatory-deadlines time { font-weight:650; }
+.regulatory-sources { margin-top:1.2rem; }
+.regulatory-sources summary { font-weight:650; cursor:pointer; }
+.regulatory-sources li { margin-top:.4rem; }

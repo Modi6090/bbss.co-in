@@ -1,0 +1,40 @@
+{
+  "status": {},
+  "items": [
+    {
+      "key": "gst-portal:694",
+      "source": "gst-portal",
+      "title": "GST Portal advisory on changing the principal place of business under Rule 14A",
+      "published": "2026-12-01",
+      "url": "https://www.gst.gov.in/newsandupdates/read/694"
+    },
+    {
+      "key": "seed:cbic-08-2026",
+      "source": "cbic",
+      "title": "Central Tax Notification 08/2026 amends the CGST Rules",
+      "published": "2026-11-25",
+      "url": "https://taxinformation.cbic.gov.in/"
+    },
+    {
+      "key": "mca-pib:2347651",
+      "source": "mca-pib",
+      "title": "Insolvency reform conference marks a decade of the IBC",
+      "published": "2026-12-09",
+      "url": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347651"
+    },
+    {
+      "key": "seed:mca-annual-filing",
+      "source": "mca-circulars",
+      "title": "MCA circular on annual filing deadlines and additional fee relief",
+      "published": "2026-10-24",
+      "url": "https://www.mca.gov.in/content/mca/global/en/notifications-tender/circulars.html"
+    },
+    {
+      "key": "pib-news:2349542",
+      "source": "pib-news",
+      "title": "Finance Ministry holds pre-Budget consultation with states and union territories",
+      "published": "2026-12-14",
+      "url": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2349542"
+    }
+  ]
+}

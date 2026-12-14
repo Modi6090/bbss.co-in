@@ -21,7 +21,6 @@ export const partners = [
   {
     id:'saket-kumar', name:'CA Saket Kumar', years:18,
     designation:'Chartered Accountant and Company Secretary',
-    portrait:'/assets/partners/saket-kumar.webp',
     bio:'Saket advises on corporate governance, financial reporting, tax representations and professional certifications. His statutory audit experience includes private and public companies and Indian subsidiaries of foreign companies.',
     expertise:['Audit and reporting','Company law and governance','Financial reporting','Fundraising and ownership','IPO readiness and listing','Post-listing compliance'],
     responsibilities:[
@@ -37,7 +36,6 @@ export const partners = [
   {
     id:'satyam-agarwal', name:'CA Satyam Agarwal', years:12,
     designation:'Bank Loan Syndication, Export Advisory and Global Expansion',
-    portrait:'/assets/partners/satyam-agarwal.webp',
     bio:'Satyam helps businesses structure and raise bank finance for working capital, capital expenditure and expansion.',
     expertise:['Bank loan syndication','Project finance','Export advisory','Trade and export finance','Financial projections','Global business expansion'],
     responsibilities:[
@@ -50,7 +48,6 @@ export const partners = [
   {
     id:'piyush-bansal', name:'CA Piyush Bansal', years:10,
     designation:'Financial Controllership, GST Litigation and Appeals',
-    portrait:'/assets/partners/piyush-bansal.webp',
     bio:'Piyush strengthens management reporting and financial controls and handles GST disputes from departmental notices and audits through adjudication and appeals.',
     expertise:['Financial controllership','GST litigation','GST audits and notices','GST appeals','Financial reporting','Budgeting and internal controls'],
     responsibilities:[
@@ -63,7 +60,6 @@ export const partners = [
   {
     id:'basudha-chhawcharria', name:'CA Basudha Chhawcharria', years:15,
     designation:'Income Tax, Accounting and Practice Operations',
-    portrait:'/assets/partners/basudha-chhawcharria.webp',
     bio:'Basudha oversees the firm’s income-tax and accounting work and leads day-to-day delivery of client assignments.',
     expertise:['Income-tax compliance','Tax computations and returns','Accounting','Year-end financial closing','Client onboarding','Practice operations'],
     responsibilities:[

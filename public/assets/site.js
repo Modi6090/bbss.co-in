@@ -149,3 +149,44 @@ if (enquiry) {
     }
   });
 }
+
+const regulatory = document.querySelector('[data-regulatory-updates]');
+if (regulatory) {
+  const controls = regulatory.querySelector('.regulatory-controls');
+  const buttons = [...controls.querySelectorAll('[data-regulatory-filter]')];
+  const search = controls.querySelector('[data-regulatory-search]');
+  const cards = [...regulatory.querySelectorAll('[data-update-category]')];
+  const status = regulatory.querySelector('[data-regulatory-status]');
+  const limit = Number(regulatory.dataset.updateLimit ?? Infinity);
+
+  function filterUpdates() {
+    const category = buttons.find(button=>button.getAttribute('aria-pressed')==='true').dataset.regulatoryFilter;
+    const query = search?.value.trim().toLowerCase() ?? '';
+    let shown = 0;
+    for (const card of cards) {
+      card.hidden = shown>=limit || Boolean(category && category!==card.dataset.updateCategory) || !card.textContent.toLowerCase().includes(query);
+      if (!card.hidden) shown++;
+    }
+    status.textContent = shown
+      ? (search ? `${shown} ${shown===1?'update':'updates'}` : '')
+      : 'No updates match this selection.';
+  }
+
+  for (const button of buttons) {
+    button.addEventListener('click',()=>{
+      for (const option of buttons) option.setAttribute('aria-pressed',String(option===button));
+      filterUpdates();
+    });
+  }
+  search?.addEventListener('input',filterUpdates);
+  controls.hidden = false;
+  filterUpdates();
+
+  const emptyDeadlines = regulatory.querySelector('[data-no-deadlines]');
+  if (emptyDeadlines) {
+    const today = new Intl.DateTimeFormat('en-CA',{dateStyle:'short',timeZone:'Asia/Kolkata'}).format(new Date());
+    const filingDates = [...regulatory.querySelectorAll('[data-filing-date]')];
+    for (const deadline of filingDates) deadline.hidden = deadline.dataset.filingDate<today;
+    emptyDeadlines.hidden = filingDates.some(deadline=>!deadline.hidden);
+  }
+}

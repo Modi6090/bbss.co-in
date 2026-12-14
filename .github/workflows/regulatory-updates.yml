@@ -1,0 +1,72 @@
+name: Regulatory updates
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: regulatory-updates
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    env:
+      SITE_URL: ${{ vars.BBSS_PAGES_ORIGIN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/cache/restore@v4
+        with:
+          path: .cache/regulatory-updates.json
+          key: regulatory-updates-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: regulatory-updates-v1-
+      - name: Refresh official notices
+        id: refresh_sources
+        continue-on-error: true
+        run: npm run updates:refresh
+      - run: npm test
+      - uses: actions/cache/save@v4
+        if: steps.refresh_sources.outcome == 'success'
+        with:
+          path: .cache/regulatory-updates.json
+          key: regulatory-updates-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/configure-pages@v5
+        id: pages
+        if: vars.BBSS_PAGES_ORIGIN != ''
+      - name: Verify the configured site origin
+        if: vars.BBSS_PAGES_ORIGIN != ''
+        env:
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          node --input-type=module -e '
+            const expected = new URL(process.env.SITE_URL);
+            const actual = new URL(process.env.PAGES_URL);
+            if (expected.protocol !== "https:" || actual.pathname !== "/" || actual.origin !== expected.origin)
+              throw new Error("Set BBSS_PAGES_ORIGIN to the configured root HTTPS Pages origin.");
+          '
+      - uses: actions/upload-pages-artifact@v3
+        if: vars.BBSS_PAGES_ORIGIN != ''
+        with:
+          path: dist
+
+  deploy:
+    if: vars.BBSS_PAGES_ORIGIN != ''
+    needs: refresh
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deploy

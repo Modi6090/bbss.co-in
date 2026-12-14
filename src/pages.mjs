@@ -1,6 +1,7 @@
 import {articles, portals, checklists} from './content.mjs';
 import {firm, services, partners, offices} from './data/firmData.mjs';
 import {escapeHtml, icon, link, action, intro, banner, card} from './ui.mjs';
+import {regulatoryPath, regulatoryUpdates} from './regulatory-updates.mjs';
 
 const section = (body, classes='') => `<section class="wrap section ${classes}">${body}</section>`;
 const grid = (body, classes='') => `<div class="grid ${classes}">${body}</div>`;
@@ -13,8 +14,7 @@ const tools = [
  ['/knowledge/','Knowledge Centre','book','Guides, articles and practical resources.'],
  ['/resources/official-portals/','Official Portals','external','Quick links to key government websites.'],
 ];
-const portrait = ({name,portrait:src}, studio=false) => `<div class="portrait">${src?`<img src="${studio?src.replace(/\.webp$/,'-studio.webp'):src}" alt="${name}" width="436" height="${studio?480:564}" loading="lazy" decoding="async">`:icon('user')}</div>`;
-const leadership = (studio=false) => grid(partners.map(partner=>`<a class="partner" href="/partners/${partner.id}/">${portrait(partner,studio)}<div class="partner-label"><div><strong>${partner.name}</strong><span>${partner.years} years of experience</span></div><span aria-hidden="true">→</span></div></a>`).join(''),'four');
+const leadership = () => grid(partners.map(({id,name,years})=>`<a class="partner" href="/partners/${id}/"><span><strong>${name}</strong><span class="partner-experience">${years} years of experience</span></span><span aria-hidden="true">→</span></a>`).join(''),'four');
 const officeGrid = (detail=false) => grid(offices.map(({id,city,role,address})=>{
  const directions = 'https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(address);
  return `<article class="office"${detail?` id="${id}"`:''}>${icon('pin')}<h3>${city}</h3><p>${role}</p><address>${address}</address>${action(directions,'Get directions', 'text-link')}</article>`;
@@ -38,10 +38,10 @@ const stats = [
 const articleCards = (entries, heading='h2') => grid(entries.map(([id,category,title,description])=>`<article class="detail-card article-card" data-category="${category}"><p class="eyebrow">${category}</p><${heading}>${link('/knowledge/'+id+'/',title,'')}</${heading}><p>${description}</p>${action('/knowledge/'+id+'/','Read article')}</article>`).join(''),'two');
 const home = `<section class="hero"><img src="/assets/architecture.webp" alt="Modern office building with a glass and stone façade" class="hero-image" width="529" height="286" fetchpriority="high"><div class="wrap hero-inner"><div class="hero-copy"><p class="eyebrow">${firm.designation}</p><h1>Clarity. Compliance.<br> Confidence.</h1><p>Comprehensive financial, taxation, audit and advisory solutions<br class="desktop-break"> for businesses, promoters and individuals.</p><div class="actions">${action('/contact/','Book a Consultation','button')}${link('/services/','Explore Our Services','button secondary')}</div></div></div></section>
 <section class="stats" aria-label="Firm at a glance"><div class="wrap stats-grid">${stats.map(([symbol,label,value])=>`<div>${icon(symbol)}<span><strong>${label}</strong><br>${value}</span></div>`).join('')}</div></section>
+${regulatoryUpdates()}
 ${section(about(true),'about-section')}
 ${section(`<h2>Our Expertise</h2>${grid(expertise.map(([name,description,id])=>card('/services/'+id+'/',name,'check',description)).join(''))}`)}
 ${section(`<div class="inline-heading"><h2>Professional Services</h2>${action('/services/','View All Services')}</div>${serviceGrid(services)}`,'service-section')}
-${section(`<div class="inline-heading"><h2>Meet Our Partners</h2>${action('/partners/','Meet Our Leadership')}</div>${leadership(true)}`,'home-partners')}
 ${section(`<div class="inline-heading"><h2>Industries and Business Support</h2>${action('/industries/','Explore Business Support')}</div>${industryGrid}`)}
 ${section(`<h2>Our Office Locations</h2>${officeGrid()}`)}
 <section class="resource-strip"><div class="wrap resource-grid"><div><h2>Tools &amp; Resources</h2><p>Calculators, checklists and official compliance portals.</p></div>${tools.map(([url,name,symbol,description])=>`<a href="${url}">${icon(symbol)}<strong>${name}</strong><span>${description}</span></a>`).join('')}</div></section>
@@ -60,7 +60,7 @@ for (const partner of partners) {
  const {id,name,designation,years,bio,expertise,responsibilities} = partner;
  const related = services.filter(service=>partner.services.includes(service.id));
  page('/partners/'+id+'/',name,`Partner · ${designation} · ${years} years of experience`,
-   section(`<div class="profile-layout">${portrait(partner)}<div class="prose"><h2>Professional biography</h2><p>${bio}</p><h2>Areas of expertise</h2>${list(expertise)}<h2>Responsibilities</h2><dl class="responsibilities">${responsibilities.map(([area,detail])=>`<dt>${area}</dt><dd>${detail}</dd>`).join('')}</dl>${action('/contact/?partner='+id,'Enquire About This Practice','button')}</div></div>`)+
+   copy(`<h2>Professional biography</h2><p>${bio}</p><h2>Areas of expertise</h2>${list(expertise)}<h2>Responsibilities</h2><dl class="responsibilities">${responsibilities.map(([area,detail])=>`<dt>${area}</dt><dd>${detail}</dd>`).join('')}</dl>${action('/contact/?partner='+id,'Enquire About This Practice','button')}`)+
    section(`<h2>Related services</h2>${serviceGrid(related)}`),'Our Partners');
 }
 page('/services/','Professional Services','Explore nine practice areas, from audit and tax to corporate law, project finance and certifications.',section(serviceGrid(services))+banner(),'Our Services');
@@ -76,7 +76,8 @@ page('/resources/document-checklist/','Document Checklist','Choose a category, t
 page('/resources/official-portals/','Official Portals','Find government and professional portals for filings, records and guidance.',
  section(grid(portals.map(([name,url,description])=>`<a class="card" href="${url}" target="_blank" rel="noopener noreferrer">${icon('external')}<span><strong>${name}</strong><span class="description">${description} · Opens in a new tab</span></span></a>`).join(''),'two')),'Resources');
 page('/knowledge/','Knowledge Centre','Practical guides to GST, taxation, audit and business compliance.',
- section(`<div class="filters"><label>Search articles<input id="article-search" type="search" placeholder="Search by topic or title"></label><label>Category<select id="article-category"><option value="">All categories</option>${articles.map(([,category])=>`<option>${category}</option>`).join('')}</select></label></div><p id="article-status" role="status"></p>${articleCards(articles)}`));
+ section(`<div class="inline-heading"><h2>Articles and Guides</h2>${action(regulatoryPath,'Regulatory Updates')}</div><div class="filters"><label>Search articles<input id="article-search" type="search" placeholder="Search by topic or title"></label><label>Category<select id="article-category"><option value="">All categories</option>${articles.map(([,category])=>`<option>${category}</option>`).join('')}</select></label></div><p id="article-status" role="status"></p>${articleCards(articles,'h3')}`));
+page(regulatoryPath,'Regulatory Updates','Browse GST advisories, Ministry of Corporate Affairs releases, and tax and business announcements from official sources.',regulatoryUpdates(true),'Knowledge Centre');
 for (const [id,category,title,description,paragraphs] of articles) {
  page('/knowledge/'+id+'/',title,description,copy(`<h2>What to prepare</h2>${paragraphs.map(text=>`<p>${text}</p>`).join('')}${action('/knowledge/','All Articles')}`)+section(`<h2>Related articles</h2>${articleCards(articles.filter(([other])=>other!==id).slice(0,2))}`),category);
 }
