@@ -24,7 +24,7 @@ Upload `dist/` to a static host that serves directory indexes and supports HTTPS
 
 ## Regulatory updates
 
-The homepage shows the three most recent collected notices. The archive at `/knowledge/regulatory-updates/` supports category filtering and text search, shows the last check in IST, and reports the result for each official source. Sources include the GST Portal, CBIC, MCA, the Income Tax Department, and relevant press releases published through PIB.
+The homepage shows the three most recent collected notices. The archive at `/knowledge/regulatory-updates/` displays all collected notices in a single-column list, newest first, with category filters and text search. It shows the last check in IST and reports the result for each official source. Sources include the GST Portal, CBIC, MCA, the Income Tax Department, and relevant press releases published through PIB.
 
 ```bash
 npm run updates:refresh

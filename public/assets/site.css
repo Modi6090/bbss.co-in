@@ -251,16 +251,27 @@ progress { width:100%; accent-color:var(--navy); }
 .regulatory-search { display:block; max-width:28rem; margin-top:1rem; font-weight:650; }
 .regulatory-grid { align-items:stretch; }
 .regulatory-card { display:flex; flex-direction:column; gap:.55rem; overflow-wrap:anywhere; }
-.regulatory-card h2,.regulatory-card h3 { font-size:1.1rem; line-height:1.25; letter-spacing:-.015em; }
+.regulatory-card h3,.regulatory-row h2 { font-size:1.1rem; line-height:1.35; letter-spacing:-.015em; }
 .regulatory-card .text-link { align-self:flex-start; margin-top:auto; }
 .regulatory-meta,.regulatory-sources small { color:var(--slate); font-size:.87rem; }
-.regulatory-details { margin:.2rem 0; font-size:.9rem; }
+.regulatory-check { margin-block:.85rem 0; }
+.regulatory-notice .regulatory-meta { margin-block:0 .34rem; }
+.regulatory-archive { max-width:62rem; }
+.regulatory-list { border-top:1px solid var(--border); }
+.regulatory-list:not(:has(.regulatory-row:not([hidden]))) { border-top:0; }
+.regulatory-row { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:start; gap:1.25rem; padding-block:1.1rem; border-bottom:1px solid var(--border); overflow-wrap:anywhere; }
+.regulatory-row .text-link { min-height:44px; font-size:.9rem; }
+.regulatory-details { margin:.75rem 0 0; font-size:.9rem; }
 .regulatory-details dt { font-weight:650; }
 .regulatory-details dd { margin:0 0 .4rem; }
 .regulatory-deadlines { margin-top:1.25rem; padding:1rem 1.15rem; background:var(--ivory); border:1px solid var(--border); }
 .regulatory-deadlines h2 { font-size:1.35rem; }
 .regulatory-deadlines ul,.regulatory-sources ul { padding-left:1.2rem; }
 .regulatory-deadlines time { font-weight:650; }
-.regulatory-sources { margin-top:1.2rem; }
+.regulatory-sources { margin-top:.5rem; }
 .regulatory-sources summary { font-weight:650; cursor:pointer; }
 .regulatory-sources li { margin-top:.4rem; }
+@media (max-width:620px) {
+  .regulatory-row { grid-template-columns:minmax(0,1fr); gap:.15rem; }
+  .regulatory-row .text-link { justify-self:start; }
+}

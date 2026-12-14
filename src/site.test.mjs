@@ -102,6 +102,17 @@ test('Regulatory updates render three latest notices on the homepage and an arch
  assert.equal([...home.matchAll(/<article[^>]+data-update-category="[^"]+">/g)].length,3);
  assert.equal([...home.matchAll(/data-regulatory-filter=/g)].length,4);
  assert.ok(home.includes('href="/knowledge/regulatory-updates/"'));
+ assert.ok(home.includes('class="grid regulatory-grid"'));
+ assert.ok(!home.includes('class="regulatory-details"'));
+ const rows = [...archive.matchAll(/<article class="regulatory-row"[^>]*>([\s\S]*?)<\/article>/g)];
+ assert.ok(rows.length>3);
+ const dates = rows.map(([,row])=>{
+  assert.match(row,/<h2>[^<]+<\/h2>/);
+  assert.match(row,/href="https:\/\/[^"]+">Official source/);
+  return row.match(/datetime="(\d{4}-\d{2}-\d{2})"/)?.[1];
+ });
+ assert.ok(dates.every(Boolean));
+ assert.deepEqual(dates,[...dates].sort().reverse());
  assert.ok(archive.includes('data-regulatory-search'));
  assert.ok(archive.includes('Official sources and check status'));
  assert.ok(archive.includes('Upcoming Deadlines'));

@@ -107,3 +107,11 @@ Public publishing remains pending. Confirm the production host. For GitHub Pages
 - Commands executed — `git status --short`, `rg`, `npm test`, `node --test --test-isolation=none src/site.test.mjs` and `git diff --check`.
 - Verification — All six tests passed. Generated routes contain no partner photo references. The local preview served five text-only partner pages and returned HTTP 404 for all eight former image URLs. The sandbox initially denied loopback access, so the HTTP check ran with approval.
 - Pending work and exact next step — Republish the rebuilt site through the existing deployment process when publishing is authorized. Remove the old `assets/partners/` directory on any host that retains files between uploads.
+
+## Regulatory notice layout · 2026-12-14
+
+- Objective and work completed — Refined the homepage's three-card preview and placed the last check below it. Changed the archive to one row per notice, newest first. Each row shows the source, publication date, title and official link, with reviewed details where available. Deadlines and source status are near the top of the archive.
+- Files changed — `src/regulatory-updates.mjs`, `public/assets/site.css`, `src/site.test.mjs`, `README.md` and this checkpoint.
+- Commands and verification — Ran `npm test`, the six individual Node checks, `npm run build`, the headless Chrome layout check and `git diff --check`. Chrome verified the three-card desktop layout, stacked 390 px preview, single-column archive, search, category filters, source status, deadlines and mobile overflow.
+- Errors encountered — None during build or verification.
+- Pending work and exact next step — Preview the layout from the homepage's View All Updates link. Include the rebuilt output in the next authorized public deployment.

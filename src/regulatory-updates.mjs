@@ -23,9 +23,10 @@ const checkTag = timestamp => `<time datetime="${escapeHtml(timestamp)}">${times
 const latestCheck = Object.values(statuses).map(status=>status.attemptedAt).filter(Boolean).sort().at(-1);
 const unavailableCount = Object.values(statuses).filter(status=>!status.ok).length;
 
-function updateCard(entry, heading, hidden=false) {
+function updateCard(entry, archive, hidden=false) {
  const source = sources[entry.source];
- const review = reviewedUpdates[entry.key];
+ const heading = archive ? 'h2' : 'h3';
+ const review = archive ? reviewedUpdates[entry.key] : undefined;
  const reviewedDetails = review ? [
   ['Who it affects',review.affects && escapeHtml(review.affects)],
   ['What changed',review.summary && escapeHtml(review.summary)],
@@ -33,7 +34,10 @@ function updateCard(entry, heading, hidden=false) {
   ['Effective date',review.effective && dateTag(review.effective)],
   ['Deadline',review.deadline && dateTag(review.deadline)],
  ].filter(([,value])=>value).map(([label,value])=>`<dt>${label}</dt><dd>${value}</dd>`).join('') : '';
- return `<article class="detail-card regulatory-card" data-update-category="${source.category}"${hidden?' hidden':''}><p class="regulatory-meta">${escapeHtml(source.name)} <span aria-hidden="true">·</span> ${dateTag(entry.published)}</p><${heading}>${escapeHtml(entry.title)}</${heading}>${reviewedDetails?`<dl class="regulatory-details">${reviewedDetails}</dl>`:''}${action(escapeHtml(officialUrl(entry.url)),'Official source')}</article>`;
+ return `<article class="${archive?'regulatory-row':'detail-card regulatory-card'}" data-update-category="${source.category}"${hidden?' hidden':''}>
+ <div class="regulatory-notice"><p class="regulatory-meta">${escapeHtml(source.name)} <span aria-hidden="true">·</span> ${dateTag(entry.published)}</p><${heading}>${escapeHtml(entry.title)}</${heading}>${reviewedDetails?`<dl class="regulatory-details">${reviewedDetails}</dl>`:''}</div>
+ ${action(escapeHtml(officialUrl(entry.url)),'Official source')}
+ </article>`;
 }
 
 function upcomingDeadlines() {
@@ -51,14 +55,13 @@ function sourceStatus() {
 
 export function regulatoryUpdates(archive=false) {
  const filters = `<div class="regulatory-controls" hidden><div class="regulatory-filters" role="group" aria-label="Filter regulatory updates">${[['','All Updates'],...Object.entries(categories)].map(([id,label])=>`<button type="button" data-regulatory-filter="${id}" aria-pressed="${id?'false':'true'}">${escapeHtml(label)}</button>`).join('')}</div>${archive?'<label class="regulatory-search">Search updates<input type="search" data-regulatory-search placeholder="Search by topic or source"></label>':''}</div>`;
- const heading = archive?'h2':'h3';
+ const freshness = `<p class="regulatory-meta regulatory-check">${latestCheck?`Last checked ${checkTag(latestCheck)}.`:'Published notices from official sources.'}${unavailableCount?' Some sources could not be checked.':''}</p>`;
  const remaining = {gst:3,mca:3,news:3};
  const cards = archive ? records : records.filter(entry=>remaining[sources[entry.source].category]-- > 0);
- return `<section class="wrap section regulatory-updates" data-regulatory-updates${archive?'':' data-update-limit="3"'} aria-label="Regulatory updates">
- ${archive ? '' : `<div class="inline-heading"><h2>Regulatory Updates</h2>${action(regulatoryPath,'View All Updates')}</div>`}
- <p class="regulatory-meta">${latestCheck?`Last checked ${checkTag(latestCheck)}.`:'Published notices from official sources.'}${unavailableCount?' Some sources could not be checked.':''}</p>
+ return `<section class="wrap section regulatory-updates${archive?' regulatory-archive':''}" data-regulatory-updates${archive?'':' data-update-limit="3"'} aria-label="Regulatory updates">
+ ${archive ? freshness+sourceStatus()+upcomingDeadlines() : `<div class="inline-heading"><h2>Regulatory Updates</h2>${action(regulatoryPath,'View All Updates')}</div>`}
  ${filters}<p data-regulatory-status role="status"></p>
- <div class="grid regulatory-grid">${cards.map((entry,index)=>updateCard(entry,heading,!archive && index>=3)).join('')}</div>
- ${archive ? sourceStatus()+upcomingDeadlines() : ''}
+ <div class="${archive?'regulatory-list':'grid regulatory-grid'}">${cards.map((entry,index)=>updateCard(entry,archive,!archive && index>=3)).join('')}</div>
+ ${archive?'':freshness}
  </section>`;
 }
